@@ -9,7 +9,7 @@ import {
 } from "~/components/ui/dropdown-menu";
 import { initials, readPreferences, subscribePreferences } from "~/lib/preferences";
 import { isBlind, subscribePrivacy } from "~/lib/privacy-hub";
-import { accountName, clearSession, readSession, subscribeSession } from "~/lib/session";
+import { accountName, readSession, signOut, subscribeSession } from "~/lib/session";
 
 export default function AccountMenu() {
   const navigate = useNavigate();
@@ -90,8 +90,7 @@ export default function AccountMenu() {
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() => {
-            clearSession();
-            navigate("/");
+            void signOut().then(() => navigate("/"));
           }}
         >
           Sign out

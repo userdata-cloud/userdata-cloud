@@ -36,6 +36,9 @@ jobs:
       - name: Build extension (Vite)
         run: pnpm --filter @prv/extension build
 
+      - name: Test site sign-in
+        run: pnpm --filter @prv/site test
+
       - name: Build marketing site (SolidStart static)
         run: pnpm --filter @prv/site build
 

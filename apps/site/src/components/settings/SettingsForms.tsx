@@ -2,9 +2,11 @@ import { useColorMode } from "@kobalte/core";
 import { createSignal, onCleanup, onMount, Show } from "solid-js";
 import { For } from "solid-js";
 
+import OAuthProviders from "~/components/OAuthProviders";
 import { usePrefs } from "~/components/settings/usePrefs";
+import { authPost } from "~/lib/auth-client";
 import { setBlind } from "~/lib/privacy-hub";
-import { clearSession, readSession, subscribeSession } from "~/lib/session";
+import { readSession, signOut, subscribeSession, writeSession } from "~/lib/session";
 import type { Digest } from "~/lib/preferences";
 
 function SaveRow(props: { saved: boolean }) {
@@ -23,19 +25,45 @@ function SaveRow(props: { saved: boolean }) {
 export function AccountSettings() {
   const { prefs, patch, save, saved } = usePrefs();
   const [photoError, setPhotoError] = createSignal<string | null>(null);
-  const [email, setEmail] = createSignal("");
+  const [backupEmail, setBackupEmail] = createSignal("");
+  const [backupError, setBackupError] = createSignal<string | null>(null);
+  const [backupSaved, setBackupSaved] = createSignal(false);
   const [username, setUsername] = createSignal("");
+  const [signedIn, setSignedIn] = createSignal(false);
 
   onMount(() => {
     const sync = () => {
       const session = readSession();
-      setEmail(session?.email ?? "");
+      setBackupEmail(session?.email ?? "");
       setUsername(session?.username ?? "");
+      setSignedIn(session?.hasPassword === true);
     };
     sync();
     const off = subscribeSession(sync);
     onCleanup(off);
   });
+
+  const onBackup = async (ev: SubmitEvent) => {
+    ev.preventDefault();
+    setBackupError(null);
+    setBackupSaved(false);
+    if (!signedIn()) {
+      setBackupError("Sign in with your userdata address and password before saving a backup email.");
+      return;
+    }
+    const result = await authPost("backup-email", { email: backupEmail() });
+    if (!result.ok || !result.data.session?.username || result.data.session.hasPassword !== true) {
+      setBackupError(result.data.error || "The backup email was not saved.");
+      return;
+    }
+    writeSession({
+      username: result.data.session.username,
+      email: result.data.session.email || "",
+      hasPassword: true,
+      createdAt: result.data.session.createdAt,
+    });
+    setBackupSaved(true);
+  };
 
   const onPhoto = (file: File | undefined) => {
     setPhotoError(null);
@@ -50,9 +78,10 @@ export function AccountSettings() {
   };
 
   return (
+    <>
     <form class="settings-form" onSubmit={save}>
       <h1>Account</h1>
-      <p>The name and picture shown on this browser. Sign-in stays on this device.</p>
+      <p>The name and picture are saved in this browser. The userdata address is the sign-in name.</p>
       <div class="form__field">
         <label class="label" for="displayName">Display name</label>
         <input
@@ -63,12 +92,8 @@ export function AccountSettings() {
         />
       </div>
       <div class="form__field">
-        <label class="label" for="accountUsername">Username</label>
+        <label class="label" for="accountUsername">Userdata address</label>
         <input class="input" id="accountUsername" value={username()} readOnly />
-      </div>
-      <div class="form__field">
-        <label class="label" for="accountEmail">Email on the account</label>
-        <input class="input" id="accountEmail" value={email()} readOnly />
       </div>
       <div class="form__field">
         <label class="label" for="avatar">Profile picture</label>
@@ -90,6 +115,41 @@ export function AccountSettings() {
       </div>
       <SaveRow saved={saved()} />
     </form>
+    <form class="settings-form" onSubmit={onBackup}>
+      <h2>Backup email</h2>
+      <p>
+        A backup email is optional. It is another mailbox you can still open. It is not the sign-in name. Google,
+        Microsoft, Apple, and Firefox stay off until this is saved and the account has a password.
+      </p>
+      <div class="form__field">
+        <label class="label" for="backupEmail">Backup email</label>
+        <input
+          class="input"
+          id="backupEmail"
+          type="email"
+          autocomplete="email"
+          value={backupEmail()}
+          onInput={(e) => {
+            setBackupSaved(false);
+            setBackupEmail(e.currentTarget.value);
+          }}
+        />
+      </div>
+      <Show when={backupError()}>
+        <p class="field-error">{backupError()}</p>
+      </Show>
+      <div class="form__actions">
+        <button class="btn btn--primary" type="submit">Save backup email</button>
+        <Show when={backupSaved()}>
+          <span class="save-note">Saved</span>
+        </Show>
+      </div>
+    </form>
+    <section class="settings-form">
+      <h2>Link a provider</h2>
+      <OAuthProviders />
+    </section>
+    </>
   );
 }
 
@@ -403,7 +463,7 @@ export function DeveloperSettings() {
   return (
     <form class="settings-form" onSubmit={save}>
       <h1>Developers</h1>
-      <p>No API key is issued yet. The session marker below never leaves this tab.</p>
+      <p>No API key is issued yet. The time below is when this sign-in started.</p>
       <div class="form__field">
         <label class="label" for="sessionStarted">Session started</label>
         <input class="input" id="sessionStarted" readOnly value={started()} />
@@ -426,14 +486,13 @@ export function SessionSettings() {
   return (
     <section class="settings-form">
       <h1>This browser</h1>
-      <p>Sign out clears the session marker. Saved settings stay in local storage until you remove them.</p>
+      <p>Sign out ends this sign-in. Saved settings stay in local storage until you remove them.</p>
       <div class="form__actions">
         <button
           class="btn"
           type="button"
           onClick={() => {
-            clearSession();
-            window.location.assign("/");
+            void signOut().then(() => window.location.assign("/"));
           }}
         >
           Sign out

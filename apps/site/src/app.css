@@ -495,6 +495,34 @@ a {
   @apply mb-3 max-w-prose text-sm text-muted-foreground;
 }
 
+.login__secret {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  word-break: break-all;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.login__codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+}
+
+.login__codes li {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  list-style: none;
+  border: 1px solid hsl(var(--border));
+  padding: 0.35rem 0.5rem;
+}
+
+.login__switch {
+  margin-top: 1.5rem;
+}
+
 .form {
   @apply mx-auto max-w-md text-left;
 }

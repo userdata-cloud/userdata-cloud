@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file and in link:changelog-details/[per-date detail files].
 
+== 2026-11-19
+
+=== App account sign-in
+
+* `/login` is the app sign-in. A userdata address and a password create the account, then an authenticator code or a one-time backup code finishes sign-in. The recovery key is shown once. The account file stores a hash of the password and of the recovery key, and an encrypted authenticator secret. Details: link:++changelog-details/2026-11-19 - app sign-in.adoc++[2026-11-19 app account sign-in].
+
 == [Unreleased]
 
 === Added
@@ -21,7 +27,7 @@ All notable changes to this project are documented in this file and in link:chan
 
 === Changed
 
-* Sign-in is username and password. Google, Microsoft, Apple, and Firefox stay in a wrapping grid and stay off until the account has an email and a password.
+* Sign-in behavior for the app login is recorded under 2026-11-19, App account sign-in.
 * Home copy treats userdata.cloud as a place personal data can stay, online by default, with a local copy that can start offline and sync later. A separate line covers a record the issuer signs.
 * Plans now allow a PDF or scan of a paper receipt or warranty beside the structured record. Reading fields from the file is ingestion. The file is kept in addition to an issuer signature.
 * The theme control is part of the first page, so the icon is not a late client download.

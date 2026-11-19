@@ -1,0 +1,13 @@
+= 2026-11-19
+
+== App account sign-in
+
+`/login` is the app sign-in for userdata.cloud. It is the page the marketing home links to.
+
+The sign-in name is a userdata address, `name@mail.userdata.cloud`. Creating an account asks for that address and a password. It does not ask for a separate email. The next screen shows a recovery key once. The account file stores only a hash of that key. The key replaces a lost password. It does not replace the authenticator.
+
+Sign-in then asks for a 6-digit authenticator code. A backup code works once instead. Passkeys are not part of this sign-in. The account is not fully signed in until the authenticator code or a backup code is accepted.
+
+The account file is written by the SolidStart server under `apps/site/.data` (gitignored). Passwords are stored as scrypt hashes. Authenticator secrets are encrypted. They are not placed in the public client bundle. The Netlify static publish does not run this server. `vinxi dev`, or another Node host for `apps/site`, does.
+
+A backup email is optional and is saved in Settings. Google, Microsoft, Apple, and Firefox stay in the existing wrapping grid. Those buttons stay off until the account has a password and a backup email, and until that provider's client id and client secret are set. The names are on the environment variables page. Starting a provider without those names does not open the issuer. Another provider stays last. There is no mapping for an unknown provider, and that control does not open an issuer. The team-docs GitHub App is not a provider on this page.

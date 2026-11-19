@@ -26,6 +26,7 @@ apps/desktop/out
 apps/desktop/release
 apps/extension/dist
 apps/site/.output
+apps/site/.data
 apps/site/.vinxi
 packages/sdk/dist
 

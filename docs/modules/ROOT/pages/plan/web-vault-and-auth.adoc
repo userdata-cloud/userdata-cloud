@@ -7,9 +7,9 @@ The static site delivers **marketing**, a **local session marker** (`sessionStor
 == Current state (as-is)
 
 * **SolidStart 1** static export to Netlify; **@kobalte/core** for UI.
-* **Routes:** `/login` (local marker), `/app` (vault folder), `/identity` (Veramo), `/providers` (GET export + ephemeral preview + merge file).
+* **Routes:** `/login` (app sign-in), `/app` (vault folder), `/identity` (Veramo), `/providers` (GET export + ephemeral preview + merge file).
 * **Privacy hub:** vault permission polling, ephemeral TTL, optional Web Bluetooth disconnect, “strict public computer” mode.
-* **No** hosted backend for auth; **no** OIDC/OAuth integration.
+* **App sign-in** on `/login` stores accounts in `apps/site/.data` while the SolidStart server is running (`vinxi dev`). The sign-in name is a userdata address. A password, then an authenticator code or a one-time backup code, completes sign-in. A recovery key is shown once and only its hash is stored. Google, Microsoft, Apple, and Firefox stay off until the account has a password and a backup email and that provider's client env is set. The Netlify static publish still does not host this store.
 
 == Target state (to-be)
 

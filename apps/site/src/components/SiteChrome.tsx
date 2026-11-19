@@ -6,7 +6,7 @@ import AccountMenu from "~/components/AccountMenu";
 import MatrixField from "~/components/MatrixField";
 import ModeToggle from "~/components/ui/mode-toggle";
 import { subscribePrivacy } from "~/lib/privacy-hub";
-import { readSession, subscribeSession } from "~/lib/session";
+import { readSession, refreshSession, subscribeSession } from "~/lib/session";
 
 const DOCS = "https://docs.userdata.cloud/home/";
 
@@ -17,6 +17,7 @@ export default function SiteChrome(props: ParentProps) {
 
   onMount(() => {
     setReady(true);
+    void refreshSession();
     const bump = () => setEpoch((n) => n + 1);
     const offPrivacy = subscribePrivacy(bump);
     const offSession = subscribeSession(bump);

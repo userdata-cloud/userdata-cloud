@@ -1,5 +1,6 @@
 .env
 !.env.example
+.data/
 .vinxi/
 node_modules/
 .output/

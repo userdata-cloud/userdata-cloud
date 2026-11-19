@@ -5,6 +5,7 @@
   "description": "Marketing + web vault shell (SolidStart 1 static, Netlify).",
   "scripts": {
     "dev": "vinxi dev",
+    "test": "node --test src/lib/server/auth-core.test.mjs",
     "build": "node ./scripts/write-crawlability.mjs && vinxi build",
     "start": "vinxi start",
     "preview": "vinxi preview"

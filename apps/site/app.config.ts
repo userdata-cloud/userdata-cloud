@@ -19,6 +19,9 @@ export default defineConfig({
       crawlLinks: true,
       routes: getPrerenderRoutes(),
     },
+    routeRules: {
+      "/api/**": { prerender: false },
+    },
   },
   vite: {
     resolve: {

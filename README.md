@@ -121,7 +121,7 @@ pnpm build:site
 
 GitHub Actions builds `@prv/site` and publishes `apps/site/.output/public` to the existing Netlify site. [`netlify.toml`](netlify.toml) still names that build and publish directory for the CLI. The Netlify UI should not stay connected to the Git repository.
 
-The `/login` route signs in with a username and password and stores that session marker in `sessionStorage`. Google, Microsoft, Apple, and Firefox stay off until the account has an email and a password. Public client id names are listed in [environment variables](docs/modules/ROOT/pages/environment-variables.adoc). The `/app` route uses the **File System Access API** to list a folder you select (for example on a USB drive); nothing is uploaded to Netlify.
+The `/login` route is the app sign-in. The sign-in name is a userdata address, `name@mail.userdata.cloud`, plus a password, then an authenticator code or a one-time backup code. The account file lives on the site server (`apps/site/.data`, not committed). Google, Microsoft, Apple, and Firefox stay off until that account has a password and a backup email, and until that provider's client id and secret are set. Names are listed in [environment variables](docs/modules/ROOT/pages/environment-variables.adoc). The Netlify static publish does not run the account server. The `/app` route uses the **File System Access API** to list a folder you select (for example on a USB drive); nothing is uploaded to Netlify.
 
 ### Browser extension
 
