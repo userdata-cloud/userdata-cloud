@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://personalrecordvault.netlify.app/sitemap.xml
+Sitemap: https://userdata-cloud.netlify.app/sitemap.xml
