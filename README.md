@@ -42,6 +42,10 @@ The primary application shell is an **Electron + SolidJS** desktop app (cross-pl
 
 > **Warning:** This repository is experimental research software. It is not a medical device, not a HIPAA compliance product, and not legal advice about health records in your jurisdiction.
 
+<p align="center">
+  <img src="docs/modules/ROOT/images/desktop-app.png" alt="Personal Records Vault desktop app, with the vault location picker and a demo record graph of immunizations and residential history" width="900">
+</p>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Built With
@@ -64,6 +68,7 @@ See [CHANGELOG.adoc](CHANGELOG.adoc) and the [changelog-details](changelog-detai
 ## Documentation
 
 * [Explore the docs »](https://docs.userdata.cloud/vault/)
+* [Screenshots](docs/modules/ROOT/pages/screenshots.adoc)
 * [What to build first](docs/modules/ROOT/pages/viability-gate.adoc)
 * [Implementation plans (index) — unimplemented and partial areas](docs/modules/ROOT/pages/plan/index.adoc)
 * [Vision, constraints, and open questions](docs/modules/ROOT/pages/explanation/vision-and-constraints.adoc)

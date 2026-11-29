@@ -1,7 +1,5 @@
 import { Title } from "@solidjs/meta";
 
-import { DesktopMock } from "~/components/AppMockups";
-
 const REPO = "https://github.com/userdata-cloud/userdata-cloud";
 
 const BROWSERS = [
@@ -26,7 +24,13 @@ export default function Download() {
 
       <div class="download-grid">
         <div class="card">
-          <DesktopMock />
+          <img
+            class="app-shot"
+            src="/screenshots/desktop-app.png"
+            width="1266"
+            height="893"
+            alt="Personal Records Vault desktop app, with the vault location picker and a demo record graph of immunizations and residential history"
+          />
           <h2>Desktop</h2>
           <p>Windows, macOS, and Linux installers via Electron.</p>
           <a class="btn btn--primary" href={`${REPO}/releases`} target="_blank" rel="noreferrer">

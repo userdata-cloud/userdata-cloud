@@ -636,40 +636,6 @@ a {
   height: auto;
   margin-bottom: 1rem;
   border: 1px solid hsl(var(--border));
-  font-family: "Sora Variable", sans-serif;
-}
-
-.app-shot .shot-bg {
-  fill: hsl(var(--background));
-}
-
-.app-shot .shot-bar {
-  fill: hsl(var(--muted));
-}
-
-.app-shot .shot-card {
-  fill: hsl(var(--card));
-  stroke: hsl(var(--border));
-}
-
-.app-shot .shot-ink {
-  fill: hsl(var(--foreground));
-}
-
-.app-shot .shot-muted {
-  fill: hsl(var(--muted-foreground));
-}
-
-.app-shot .shot-accent {
-  fill: hsl(var(--primary));
-}
-
-.app-shot .shot-seal {
-  fill: hsl(var(--seal));
-}
-
-.app-shot .shot-on-accent {
-  fill: hsl(var(--primary-foreground));
 }
 
 .theme-trigger {

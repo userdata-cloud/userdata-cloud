@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file and in link:changelog-details/[per-date detail files].
 
+== 2026-11-29
+
+=== Real desktop app screenshot
+
+* The README and the vault docs now show a screenshot of the running desktop app, using the built-in demo record graph rather than anyone's personal records. The Apps / Downloads page uses that screenshot in place of the earlier SVG mockup.
+
 == 2026-11-19
 
 === App account sign-in

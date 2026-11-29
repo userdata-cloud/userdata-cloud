@@ -1,0 +1,27 @@
+= Screenshots
+:description: Real screenshots of the Personal Records Vault desktop app.
+:page-audience: Users
+:page-usage-context: Product screenshots on the userdata.cloud docs hub
+:page-orig-author: Ryan Johnson
+:page-last-author: Grok Bot on behalf of Ryan Johnson
+:page-last-edited: 2026-11-29
+:page-context-surface: product-screenshots
+
+These shots are from the running desktop app. They use the built-in demo record graph, not anyone's personal records.
+
+== Desktop app
+
+image::desktop-app.png[alt="Personal Records Vault desktop app, with the vault location picker and a demo record graph of immunizations and residential history"]
+
+The window shows the vault location picker on the left and a placeholder record graph on the right. The graph uses sample places and a flu immunization year so the layout is visible without live account data.
+
+The browser companion is still a scaffold, so this page does not include a popup screenshot yet. The web vault at https://userdata-cloud.netlify.app/app requires sign-in and is not pictured here.
+
+ifndef::page-context-active[]
+[.page-context.page-context-footer]
+****
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
