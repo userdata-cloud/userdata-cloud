@@ -58,3 +58,4 @@ jobs:
             apps/desktop/release/*.AppImage
             apps/desktop/release/*.zip
           if-no-files-found: warn
+          retention-days: 1
